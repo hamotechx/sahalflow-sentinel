@@ -1,0 +1,19 @@
+# SahalFlow Sentinel - pinned, CPU-only dependencies (Python 3.11+)
+# Day 1 (data generator + DuckDB ETL) needs only duckdb, numpy and pandas.
+
+# Data engineering
+duckdb==2.0.1
+numpy==2.4.6
+pandas==3.0.5
+
+# Machine learning & explainability (Day 2-3)
+scikit-learn==1.9.1
+lightgbm==4.7.0
+xgboost==3.2.0
+shap==0.51.0
+joblib==1.6.0
+
+# Serving layer (Day 4)
+fastapi==0.168.1
+uvicorn==0.57.0
+pydantic==2.14.4

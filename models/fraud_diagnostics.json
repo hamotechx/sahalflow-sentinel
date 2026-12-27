@@ -1,0 +1,751 @@
+{
+  "model_version": "fraud-xgb-isotonic-v1",
+  "validation_window": [
+    "2026-05-31",
+    "2026-06-29"
+  ],
+  "n_validation": 24395,
+  "n_fraud": 252,
+  "feature_importance": [
+    {
+      "feature": "sender_balance_drain_pct",
+      "mean_abs_shap": 2.3506
+    },
+    {
+      "feature": "cash_out_sum_1h",
+      "mean_abs_shap": 1.8632
+    },
+    {
+      "feature": "amount_usd",
+      "mean_abs_shap": 1.1241
+    },
+    {
+      "feature": "old_balance",
+      "mean_abs_shap": 1.1168
+    },
+    {
+      "feature": "amount_to_user_30d_avg_ratio",
+      "mean_abs_shap": 0.8984
+    },
+    {
+      "feature": "user_30d_prior_tx_count",
+      "mean_abs_shap": 0.6069
+    },
+    {
+      "feature": "time_since_last_tx_sec",
+      "mean_abs_shap": 0.6057
+    },
+    {
+      "feature": "tx_type_CASH_OUT",
+      "mean_abs_shap": 0.5223
+    },
+    {
+      "feature": "hour_of_day",
+      "mean_abs_shap": 0.4289
+    },
+    {
+      "feature": "user_30d_avg_amount",
+      "mean_abs_shap": 0.366
+    },
+    {
+      "feature": "is_night",
+      "mean_abs_shap": 0.2774
+    },
+    {
+      "feature": "is_new_recipient",
+      "mean_abs_shap": 0.2005
+    },
+    {
+      "feature": "day_of_week_num",
+      "mean_abs_shap": 0.1924
+    },
+    {
+      "feature": "tx_count_1h",
+      "mean_abs_shap": 0.145
+    },
+    {
+      "feature": "is_payday_window",
+      "mean_abs_shap": 0.1333
+    },
+    {
+      "feature": "tx_type_TRANSFER",
+      "mean_abs_shap": 0.1326
+    },
+    {
+      "feature": "tx_type_PAYMENT",
+      "mean_abs_shap": 0.1222
+    },
+    {
+      "feature": "is_debit",
+      "mean_abs_shap": 0.1037
+    },
+    {
+      "feature": "tx_count_24h",
+      "mean_abs_shap": 0.0471
+    },
+    {
+      "feature": "is_remittance",
+      "mean_abs_shap": 0.0287
+    },
+    {
+      "feature": "tx_type_CASH_IN",
+      "mean_abs_shap": 0.0206
+    },
+    {
+      "feature": "tx_type_REMITTANCE",
+      "mean_abs_shap": 0.0139
+    }
+  ],
+  "importance_type": "mean |SHAP| on validation (base XGBoost, log-odds)",
+  "calibration_curve": [
+    {
+      "bin_center": 0.05,
+      "mean_predicted": 0.0012,
+      "observed_rate": 0.0014,
+      "count": 24026
+    },
+    {
+      "bin_center": 0.15,
+      "mean_predicted": 0.1524,
+      "observed_rate": 0.1277,
+      "count": 94
+    },
+    {
+      "bin_center": 0.25,
+      "mean_predicted": 0.2584,
+      "observed_rate": 0.3333,
+      "count": 60
+    },
+    {
+      "bin_center": 0.35,
+      "mean_predicted": null,
+      "observed_rate": null,
+      "count": 0
+    },
+    {
+      "bin_center": 0.45,
+      "mean_predicted": 0.4739,
+      "observed_rate": 0.4444,
+      "count": 18
+    },
+    {
+      "bin_center": 0.55,
+      "mean_predicted": 0.5037,
+      "observed_rate": 0.5625,
+      "count": 16
+    },
+    {
+      "bin_center": 0.65,
+      "mean_predicted": 0.6122,
+      "observed_rate": 0.7778,
+      "count": 18
+    },
+    {
+      "bin_center": 0.75,
+      "mean_predicted": null,
+      "observed_rate": null,
+      "count": 0
+    },
+    {
+      "bin_center": 0.85,
+      "mean_predicted": null,
+      "observed_rate": null,
+      "count": 0
+    },
+    {
+      "bin_center": 0.95,
+      "mean_predicted": 0.9802,
+      "observed_rate": 0.9571,
+      "count": 163
+    }
+  ],
+  "calibration_curve_uncalibrated": [
+    {
+      "bin_center": 0.05,
+      "mean_predicted": 0.0016,
+      "observed_rate": 0.0007,
+      "count": 23668
+    },
+    {
+      "bin_center": 0.15,
+      "mean_predicted": 0.1427,
+      "observed_rate": 0.0398,
+      "count": 176
+    },
+    {
+      "bin_center": 0.25,
+      "mean_predicted": 0.2458,
+      "observed_rate": 0.05,
+      "count": 120
+    },
+    {
+      "bin_center": 0.35,
+      "mean_predicted": 0.347,
+      "observed_rate": 0.0526,
+      "count": 57
+    },
+    {
+      "bin_center": 0.45,
+      "mean_predicted": 0.4487,
+      "observed_rate": 0.1346,
+      "count": 52
+    },
+    {
+      "bin_center": 0.55,
+      "mean_predicted": 0.5447,
+      "observed_rate": 0.1389,
+      "count": 36
+    },
+    {
+      "bin_center": 0.65,
+      "mean_predicted": 0.66,
+      "observed_rate": 0.1154,
+      "count": 26
+    },
+    {
+      "bin_center": 0.75,
+      "mean_predicted": 0.7442,
+      "observed_rate": 0.2917,
+      "count": 24
+    },
+    {
+      "bin_center": 0.85,
+      "mean_predicted": 0.8519,
+      "observed_rate": 0.4737,
+      "count": 38
+    },
+    {
+      "bin_center": 0.95,
+      "mean_predicted": 0.9874,
+      "observed_rate": 0.904,
+      "count": 198
+    }
+  ],
+  "validation_metrics": {
+    "pr_auc": 0.8505,
+    "roc_auc": 0.993,
+    "pr_auc_uncalibrated": 0.8667,
+    "roc_auc_uncalibrated": 0.9942,
+    "brier_uncalibrated": 0.004835,
+    "brier_calibrated": 0.00305,
+    "mean_predicted": 0.0101,
+    "observed_rate": 0.0103
+  },
+  "confusion": {
+    "medium_and_above": {
+      "threshold": 0.3,
+      "tp": 187,
+      "fp": 28,
+      "fn": 65,
+      "tn": 24115,
+      "precision": 0.8698,
+      "recall": 0.7421
+    },
+    "high": {
+      "threshold": 0.7,
+      "tp": 156,
+      "fp": 7,
+      "fn": 96,
+      "tn": 24136,
+      "precision": 0.9571,
+      "recall": 0.619
+    }
+  },
+  "error_summary": {
+    "flag_threshold": 0.3,
+    "false_positives": 28,
+    "false_positives_by_segment": {
+      "RETAIL": 14,
+      "MERCHANT_AGENT": 14
+    },
+    "false_negatives": 65,
+    "false_negatives_by_pattern": {
+      "RAPID_CASHOUT_SPLIT": 45,
+      "ACCOUNT_TAKEOVER": 11,
+      "REMITTANCE_SPIKE": 9
+    }
+  },
+  "error_cases": [
+    {
+      "error_type": "FALSE_POSITIVE",
+      "tx_id": "TX00146301",
+      "branch_id": "BR01",
+      "branch_name": "Hargeisa Central",
+      "timestamp": "2026-06-26T05:51:39",
+      "tx_type": "CASH_OUT",
+      "amount_usd": 187.23,
+      "fraud_probability": 1.0,
+      "risk_tier": "HIGH",
+      "actual_label": 0,
+      "fraud_pattern": null,
+      "sender_segment": "RETAIL",
+      "shap_reasons": [
+        "Moves 100% of the sender's available balance in a single transaction",
+        "Amount is 5.5x the sender's 30-day average transaction",
+        "Sparse history: 1 transaction(s) by the sender in the prior 30 days"
+      ],
+      "mitigating_reasons": [
+        "6 days since the sender's previous transaction",
+        "Initiated during daytime hours",
+        "1 transaction(s) by this sender within 60 minutes"
+      ]
+    },
+    {
+      "error_type": "FALSE_POSITIVE",
+      "tx_id": "TX00132486",
+      "branch_id": "BR06",
+      "branch_name": "Las Anod",
+      "timestamp": "2026-06-08T07:21:21",
+      "tx_type": "CASH_OUT",
+      "amount_usd": 96.47,
+      "fraud_probability": 0.9841,
+      "risk_tier": "HIGH",
+      "actual_label": 0,
+      "fraud_pattern": null,
+      "sender_segment": "MERCHANT_AGENT",
+      "shap_reasons": [
+        "$271 withdrawn in cash by this sender within the last hour",
+        "Only 1 minute since the sender's previous transaction",
+        "Moves 90% of the sender's available balance in a single transaction"
+      ],
+      "mitigating_reasons": [
+        "Amount is 0.8x the sender's 30-day average transaction",
+        "Account balance of $107 before the transaction",
+        "Sender's usual 30-day ticket is $118"
+      ]
+    },
+    {
+      "error_type": "FALSE_POSITIVE",
+      "tx_id": "TX00134042",
+      "branch_id": "BR02",
+      "branch_name": "Jigjiga Yar",
+      "timestamp": "2026-06-10T09:21:51",
+      "tx_type": "REMITTANCE",
+      "amount_usd": 303.4,
+      "fraud_probability": 0.9024,
+      "risk_tier": "HIGH",
+      "actual_label": 0,
+      "fraud_pattern": null,
+      "sender_segment": "RETAIL",
+      "shap_reasons": [
+        "Moves 98% of the sender's available balance in a single transaction",
+        "Amount is 3.7x the sender's 30-day average transaction",
+        "Large transaction amount ($303)"
+      ],
+      "mitigating_reasons": [
+        "$0 withdrawn in cash by this sender within the last hour",
+        "Not a cash-out",
+        "5 transaction(s) by the sender in the prior 30 days"
+      ]
+    },
+    {
+      "error_type": "FALSE_POSITIVE",
+      "tx_id": "TX00146428",
+      "branch_id": "BR02",
+      "branch_name": "Jigjiga Yar",
+      "timestamp": "2026-06-26T09:49:41",
+      "tx_type": "REMITTANCE",
+      "amount_usd": 116.56,
+      "fraud_probability": 0.9024,
+      "risk_tier": "HIGH",
+      "actual_label": 0,
+      "fraud_pattern": null,
+      "sender_segment": "RETAIL",
+      "shap_reasons": [
+        "Moves 99% of the sender's available balance in a single transaction",
+        "Amount is 3.7x the sender's 30-day average transaction",
+        "Sparse history: 1 transaction(s) by the sender in the prior 30 days"
+      ],
+      "mitigating_reasons": [
+        "$0 withdrawn in cash by this sender within the last hour",
+        "Payment to a recipient this sender has used before",
+        "Account balance of $118 before the transaction"
+      ]
+    },
+    {
+      "error_type": "FALSE_POSITIVE",
+      "tx_id": "TX00136904",
+      "branch_id": "BR02",
+      "branch_name": "Jigjiga Yar",
+      "timestamp": "2026-06-13T23:00:21",
+      "tx_type": "TRANSFER",
+      "amount_usd": 224.52,
+      "fraud_probability": 0.9024,
+      "risk_tier": "HIGH",
+      "actual_label": 0,
+      "fraud_pattern": null,
+      "sender_segment": "RETAIL",
+      "shap_reasons": [
+        "Moves 89% of the sender's available balance in a single transaction",
+        "Initiated during night hours (23:00-05:00)",
+        "Large transaction amount ($225)"
+      ],
+      "mitigating_reasons": [
+        "$0 withdrawn in cash by this sender within the last hour",
+        "Payment to a recipient this sender has used before",
+        "Not a cash-out"
+      ]
+    },
+    {
+      "error_type": "FALSE_POSITIVE",
+      "tx_id": "TX00130341",
+      "branch_id": "BR02",
+      "branch_name": "Jigjiga Yar",
+      "timestamp": "2026-06-05T01:02:22",
+      "tx_type": "CASH_OUT",
+      "amount_usd": 99.17,
+      "fraud_probability": 0.9024,
+      "risk_tier": "HIGH",
+      "actual_label": 0,
+      "fraud_pattern": null,
+      "sender_segment": "RETAIL",
+      "shap_reasons": [
+        "Unusual time of day (01:00)",
+        "Initiated during night hours (23:00-05:00)",
+        "Sparse history: 0 transaction(s) by the sender in the prior 30 days"
+      ],
+      "mitigating_reasons": [
+        "1 transaction(s) by this sender within 60 minutes",
+        "Transaction amount $99",
+        "Moves 24% of the sender's available balance"
+      ]
+    },
+    {
+      "error_type": "FALSE_POSITIVE",
+      "tx_id": "TX00135222",
+      "branch_id": "BR06",
+      "branch_name": "Las Anod",
+      "timestamp": "2026-06-11T16:13:53",
+      "tx_type": "CASH_OUT",
+      "amount_usd": 66.31,
+      "fraud_probability": 0.9024,
+      "risk_tier": "HIGH",
+      "actual_label": 0,
+      "fraud_pattern": null,
+      "sender_segment": "MERCHANT_AGENT",
+      "shap_reasons": [
+        "$429 withdrawn in cash by this sender within the last hour",
+        "Only 15 minutes since the sender's previous transaction",
+        "Large transaction amount ($66)"
+      ],
+      "mitigating_reasons": [
+        "Moves 49% of the sender's available balance",
+        "Initiated at 16:00",
+        "Amount is 0.4x the sender's 30-day average transaction"
+      ]
+    },
+    {
+      "error_type": "FALSE_POSITIVE",
+      "tx_id": "TX00137699",
+      "branch_id": "BR04",
+      "branch_name": "Berbera Port",
+      "timestamp": "2026-06-15T01:09:13",
+      "tx_type": "REMITTANCE",
+      "amount_usd": 227.95,
+      "fraud_probability": 0.6667,
+      "risk_tier": "MEDIUM",
+      "actual_label": 0,
+      "fraud_pattern": null,
+      "sender_segment": "MERCHANT_AGENT",
+      "shap_reasons": [
+        "Moves 98% of the sender's available balance in a single transaction",
+        "Unusual time of day (01:00)",
+        "Initiated during night hours (23:00-05:00)"
+      ],
+      "mitigating_reasons": [
+        "10 transaction(s) by the sender in the prior 30 days",
+        "Amount is 2.1x the sender's 30-day average transaction",
+        "$0 withdrawn in cash by this sender within the last hour"
+      ]
+    },
+    {
+      "error_type": "FALSE_POSITIVE",
+      "tx_id": "TX00143634",
+      "branch_id": "BR03",
+      "branch_name": "Burao Hub",
+      "timestamp": "2026-06-22T21:55:44",
+      "tx_type": "TRANSFER",
+      "amount_usd": 148.93,
+      "fraud_probability": 0.6,
+      "risk_tier": "MEDIUM",
+      "actual_label": 0,
+      "fraud_pattern": null,
+      "sender_segment": "RETAIL",
+      "shap_reasons": [
+        "Moves 95% of the sender's available balance in a single transaction",
+        "Large transaction amount ($149)",
+        "Sparse history: 1 transaction(s) by the sender in the prior 30 days"
+      ],
+      "mitigating_reasons": [
+        "$0 withdrawn in cash by this sender within the last hour",
+        "Not a cash-out",
+        "Initiated during daytime hours"
+      ]
+    },
+    {
+      "error_type": "FALSE_POSITIVE",
+      "tx_id": "TX00138221",
+      "branch_id": "BR07",
+      "branch_name": "Erigavo",
+      "timestamp": "2026-06-15T16:36:22",
+      "tx_type": "CASH_OUT",
+      "amount_usd": 145.79,
+      "fraud_probability": 0.6,
+      "risk_tier": "MEDIUM",
+      "actual_label": 0,
+      "fraud_pattern": null,
+      "sender_segment": "RETAIL",
+      "shap_reasons": [
+        "Amount is 10.0x the sender's 30-day average transaction",
+        "Moves 82% of the sender's available balance",
+        "Sender's usual 30-day ticket is only $15"
+      ],
+      "mitigating_reasons": [
+        "6 days since the sender's previous transaction",
+        "Account balance of $178 before the transaction",
+        "Initiated during daytime hours"
+      ]
+    },
+    {
+      "error_type": "FALSE_NEGATIVE",
+      "tx_id": "TX00133283",
+      "branch_id": "BR03",
+      "branch_name": "Burao Hub",
+      "timestamp": "2026-06-09T09:04:43",
+      "tx_type": "REMITTANCE",
+      "amount_usd": 70.6,
+      "fraud_probability": 0.0,
+      "risk_tier": "LOW",
+      "actual_label": 1,
+      "fraud_pattern": "REMITTANCE_SPIKE",
+      "sender_segment": "RETAIL",
+      "shap_reasons": [
+        "Sparse history: 0 transaction(s) by the sender in the prior 30 days",
+        "No 30-day transaction history to compare against (new or dormant sender)",
+        "Occurs outside the salary window"
+      ],
+      "mitigating_reasons": [
+        "Moves 7% of the sender's available balance",
+        "$0 withdrawn in cash by this sender within the last hour",
+        "Account balance of $1,062 before the transaction"
+      ]
+    },
+    {
+      "error_type": "FALSE_NEGATIVE",
+      "tx_id": "TX00132434",
+      "branch_id": "BR02",
+      "branch_name": "Jigjiga Yar",
+      "timestamp": "2026-06-08T00:46:24",
+      "tx_type": "REMITTANCE",
+      "amount_usd": 122.18,
+      "fraud_probability": 0.0002,
+      "risk_tier": "LOW",
+      "actual_label": 1,
+      "fraud_pattern": "REMITTANCE_SPIKE",
+      "sender_segment": "RETAIL",
+      "shap_reasons": [
+        "Amount is 30.5x the sender's 30-day average transaction",
+        "Initiated during night hours (23:00-05:00)",
+        "Sender's usual 30-day ticket is only $4"
+      ],
+      "mitigating_reasons": [
+        "Moves 10% of the sender's available balance",
+        "Account balance of $1,245 before the transaction",
+        "$0 withdrawn in cash by this sender within the last hour"
+      ]
+    },
+    {
+      "error_type": "FALSE_NEGATIVE",
+      "tx_id": "TX00129352",
+      "branch_id": "BR08",
+      "branch_name": "Wajaale",
+      "timestamp": "2026-06-03T18:43:10",
+      "tx_type": "CASH_OUT",
+      "amount_usd": 55.96,
+      "fraud_probability": 0.0015,
+      "risk_tier": "LOW",
+      "actual_label": 1,
+      "fraud_pattern": "RAPID_CASHOUT_SPLIT",
+      "sender_segment": "MERCHANT_AGENT",
+      "shap_reasons": [
+        "Moves 18% of the sender's available balance",
+        "Account holds a large balance ($303) at the time of transfer",
+        "Sender's usual 30-day ticket is only $182"
+      ],
+      "mitigating_reasons": [
+        "35 transaction(s) by the sender in the prior 30 days",
+        "Initiated at 18:00",
+        "$56 withdrawn in cash by this sender within the last hour"
+      ]
+    },
+    {
+      "error_type": "FALSE_NEGATIVE",
+      "tx_id": "TX00131164",
+      "branch_id": "BR04",
+      "branch_name": "Berbera Port",
+      "timestamp": "2026-06-06T10:49:16",
+      "tx_type": "TRANSFER",
+      "amount_usd": 776.35,
+      "fraud_probability": 0.0015,
+      "risk_tier": "LOW",
+      "actual_label": 1,
+      "fraud_pattern": "ACCOUNT_TAKEOVER",
+      "sender_segment": "MERCHANT_AGENT",
+      "shap_reasons": [
+        "Moves 95% of the sender's available balance in a single transaction",
+        "Amount is 2.7x the sender's 30-day average transaction",
+        "Occurs outside the salary window"
+      ],
+      "mitigating_reasons": [
+        "21 transaction(s) by the sender in the prior 30 days",
+        "$0 withdrawn in cash by this sender within the last hour",
+        "Not a cash-out"
+      ]
+    },
+    {
+      "error_type": "FALSE_NEGATIVE",
+      "tx_id": "TX00132275",
+      "branch_id": "BR01",
+      "branch_name": "Hargeisa Central",
+      "timestamp": "2026-06-07T18:18:06",
+      "tx_type": "CASH_OUT",
+      "amount_usd": 382.5,
+      "fraud_probability": 0.0015,
+      "risk_tier": "LOW",
+      "actual_label": 1,
+      "fraud_pattern": "RAPID_CASHOUT_SPLIT",
+      "sender_segment": "RETAIL",
+      "shap_reasons": [
+        "$382 withdrawn in cash by this sender within the last hour",
+        "Moves 16% of the sender's available balance",
+        "Occurs outside the salary window"
+      ],
+      "mitigating_reasons": [
+        "Account balance of $2,347 before the transaction",
+        "12 transaction(s) by the sender in the prior 30 days",
+        "Transaction amount $382"
+      ]
+    },
+    {
+      "error_type": "FALSE_NEGATIVE",
+      "tx_id": "TX00132280",
+      "branch_id": "BR01",
+      "branch_name": "Hargeisa Central",
+      "timestamp": "2026-06-07T18:29:21",
+      "tx_type": "CASH_OUT",
+      "amount_usd": 421.56,
+      "fraud_probability": 0.0015,
+      "risk_tier": "LOW",
+      "actual_label": 1,
+      "fraud_pattern": "RAPID_CASHOUT_SPLIT",
+      "sender_segment": "RETAIL",
+      "shap_reasons": [
+        "$804 withdrawn in cash by this sender within the last hour",
+        "Only 11 minutes since the sender's previous transaction",
+        "2 transaction(s) by this sender within 60 minutes"
+      ],
+      "mitigating_reasons": [
+        "Account balance of $1,965 before the transaction",
+        "13 transaction(s) by the sender in the prior 30 days",
+        "Transaction amount $422"
+      ]
+    },
+    {
+      "error_type": "FALSE_NEGATIVE",
+      "tx_id": "TX00133983",
+      "branch_id": "BR06",
+      "branch_name": "Las Anod",
+      "timestamp": "2026-06-10T08:32:09",
+      "tx_type": "CASH_OUT",
+      "amount_usd": 51.1,
+      "fraud_probability": 0.0015,
+      "risk_tier": "LOW",
+      "actual_label": 1,
+      "fraud_pattern": "RAPID_CASHOUT_SPLIT",
+      "sender_segment": "RETAIL",
+      "shap_reasons": [
+        "Moves 14% of the sender's available balance",
+        "Account holds a large balance ($377) at the time of transfer",
+        "Immediate cash-out of funds at an agent"
+      ],
+      "mitigating_reasons": [
+        "17 transaction(s) by the sender in the prior 30 days",
+        "$51 withdrawn in cash by this sender within the last hour",
+        "Amount is 1.3x the sender's 30-day average transaction"
+      ]
+    },
+    {
+      "error_type": "FALSE_NEGATIVE",
+      "tx_id": "TX00135526",
+      "branch_id": "BR01",
+      "branch_name": "Hargeisa Central",
+      "timestamp": "2026-06-11T22:32:21",
+      "tx_type": "CASH_OUT",
+      "amount_usd": 125.59,
+      "fraud_probability": 0.0015,
+      "risk_tier": "LOW",
+      "actual_label": 1,
+      "fraud_pattern": "RAPID_CASHOUT_SPLIT",
+      "sender_segment": "MERCHANT_AGENT",
+      "shap_reasons": [
+        "Moves 17% of the sender's available balance",
+        "Unusual time of day (22:00)",
+        "$126 withdrawn in cash by this sender within the last hour"
+      ],
+      "mitigating_reasons": [
+        "17 transaction(s) by the sender in the prior 30 days",
+        "Amount is 0.6x the sender's 30-day average transaction",
+        "1 days since the sender's previous transaction"
+      ]
+    },
+    {
+      "error_type": "FALSE_NEGATIVE",
+      "tx_id": "TX00147592",
+      "branch_id": "BR03",
+      "branch_name": "Burao Hub",
+      "timestamp": "2026-06-27T15:33:11",
+      "tx_type": "CASH_OUT",
+      "amount_usd": 47.04,
+      "fraud_probability": 0.0015,
+      "risk_tier": "LOW",
+      "actual_label": 1,
+      "fraud_pattern": "RAPID_CASHOUT_SPLIT",
+      "sender_segment": "RETAIL",
+      "shap_reasons": [
+        "Moves 12% of the sender's available balance",
+        "Account holds a large balance ($399) at the time of transfer",
+        "Immediate cash-out of funds at an agent"
+      ],
+      "mitigating_reasons": [
+        "1 days since the sender's previous transaction",
+        "10 transaction(s) by the sender in the prior 30 days",
+        "$47 withdrawn in cash by this sender within the last hour"
+      ]
+    },
+    {
+      "error_type": "FALSE_NEGATIVE",
+      "tx_id": "TX00149354",
+      "branch_id": "BR08",
+      "branch_name": "Wajaale",
+      "timestamp": "2026-06-29T10:59:48",
+      "tx_type": "TRANSFER",
+      "amount_usd": 118.81,
+      "fraud_probability": 0.0015,
+      "risk_tier": "LOW",
+      "actual_label": 1,
+      "fraud_pattern": "ACCOUNT_TAKEOVER",
+      "sender_segment": "MERCHANT_AGENT",
+      "shap_reasons": [
+        "Moves 97% of the sender's available balance in a single transaction",
+        "Large transaction amount ($119)",
+        "Unusual day of week (Monday)"
+      ],
+      "mitigating_reasons": [
+        "36 transaction(s) by the sender in the prior 30 days",
+        "Amount is 1.1x the sender's 30-day average transaction",
+        "$0 withdrawn in cash by this sender within the last hour"
+      ]
+    }
+  ],
+  "error_case_rules": "Top 10 non-fraud by highest calibrated probability and top 10 fraud by lowest probability; sender_segment and fraud_pattern are simulation metadata, not model inputs."
+}

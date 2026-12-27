@@ -1,0 +1,24 @@
+﻿# Generated data & warehouse (rebuilt by data_generator.py + etl_pipeline.py)
+data/
+*.duckdb
+*.duckdb.wal
+
+# Large model binaries (rebuilt by train_liquidity.py + train_fraud.py)
+models/*.joblib
+models/*.pt
+models/*.pth
+
+# Python / environments / secrets
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Personal application docs (in case any were saved in this folder)
+*.docx
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/

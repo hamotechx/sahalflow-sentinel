@@ -1,0 +1,315 @@
+{
+  "model_version": "liquidity-lgbm-v1",
+  "validation_window": [
+    "2026-05-31",
+    "2026-06-29"
+  ],
+  "primary_target": "net_cash_outflow",
+  "units": "USD per branch-day; bias = predicted - actual (30-day recursive)",
+  "targets": {
+    "net_cash_outflow": {
+      "feature_importance": [
+        {
+          "feature": "rolling_14d_mean",
+          "importance": 0.139
+        },
+        {
+          "feature": "rolling_7d_mean",
+          "importance": 0.1357
+        },
+        {
+          "feature": "lag_1d",
+          "importance": 0.1356
+        },
+        {
+          "feature": "lag_14d",
+          "importance": 0.133
+        },
+        {
+          "feature": "lag_7d",
+          "importance": 0.1255
+        },
+        {
+          "feature": "rolling_7d_std",
+          "importance": 0.1251
+        },
+        {
+          "feature": "day_of_month",
+          "importance": 0.0683
+        },
+        {
+          "feature": "branch_code",
+          "importance": 0.0373
+        },
+        {
+          "feature": "is_payday_window",
+          "importance": 0.0325
+        },
+        {
+          "feature": "day_of_week",
+          "importance": 0.0314
+        },
+        {
+          "feature": "days_since_saturday_topup",
+          "importance": 0.0167
+        },
+        {
+          "feature": "is_pre_eid",
+          "importance": 0.0058
+        },
+        {
+          "feature": "target_float_usd",
+          "importance": 0.0049
+        },
+        {
+          "feature": "is_friday",
+          "importance": 0.0034
+        },
+        {
+          "feature": "is_saturday_topup",
+          "importance": 0.0031
+        },
+        {
+          "feature": "tier_code",
+          "importance": 0.0027
+        }
+      ],
+      "importance_type": "LightGBM gain share (production model)",
+      "validation_metrics": {
+        "next_day": {
+          "baseline_mae": 919.52,
+          "model_mae": 895.85,
+          "baseline_rmse": 1167.68,
+          "model_rmse": 1191.72,
+          "mae_reduction_pct": 2.6
+        },
+        "recursive_30d": {
+          "baseline_mae": 1225.16,
+          "model_mae": 873.77,
+          "baseline_rmse": 1560.43,
+          "model_rmse": 1144.58,
+          "mae_reduction_pct": 28.7
+        }
+      },
+      "interval_coverage_80": 0.825,
+      "branch_error_breakdown": [
+        {
+          "branch_id": "BR01",
+          "branch_name": "Hargeisa Central",
+          "mae": 1253.08,
+          "rmse": 1609.79,
+          "bias": 730.24,
+          "mean_actual": -3072.46
+        },
+        {
+          "branch_id": "BR02",
+          "branch_name": "Jigjiga Yar",
+          "mae": 1070.91,
+          "rmse": 1370.19,
+          "bias": 436.93,
+          "mean_actual": -2398.62
+        },
+        {
+          "branch_id": "BR03",
+          "branch_name": "Burao Hub",
+          "mae": 1038.3,
+          "rmse": 1289.51,
+          "bias": 436.33,
+          "mean_actual": -2293.33
+        },
+        {
+          "branch_id": "BR04",
+          "branch_name": "Berbera Port",
+          "mae": 951.47,
+          "rmse": 1129.41,
+          "bias": 519.38,
+          "mean_actual": -1769.2
+        },
+        {
+          "branch_id": "BR05",
+          "branch_name": "Borama",
+          "mae": 898.2,
+          "rmse": 1176.63,
+          "bias": 705.14,
+          "mean_actual": -1925.36
+        },
+        {
+          "branch_id": "BR06",
+          "branch_name": "Las Anod",
+          "mae": 684.83,
+          "rmse": 843.35,
+          "bias": 172.64,
+          "mean_actual": -1098.95
+        },
+        {
+          "branch_id": "BR07",
+          "branch_name": "Erigavo",
+          "mae": 471.76,
+          "rmse": 581.5,
+          "bias": 32.81,
+          "mean_actual": -721.15
+        },
+        {
+          "branch_id": "BR08",
+          "branch_name": "Wajaale",
+          "mae": 621.58,
+          "rmse": 799.66,
+          "bias": 186.14,
+          "mean_actual": -850.2
+        }
+      ]
+    },
+    "total_cash_out": {
+      "feature_importance": [
+        {
+          "feature": "is_payday_window",
+          "importance": 0.1224
+        },
+        {
+          "feature": "rolling_14d_mean",
+          "importance": 0.1173
+        },
+        {
+          "feature": "lag_1d",
+          "importance": 0.1152
+        },
+        {
+          "feature": "lag_14d",
+          "importance": 0.1074
+        },
+        {
+          "feature": "lag_7d",
+          "importance": 0.1015
+        },
+        {
+          "feature": "rolling_7d_mean",
+          "importance": 0.0954
+        },
+        {
+          "feature": "rolling_7d_std",
+          "importance": 0.0933
+        },
+        {
+          "feature": "day_of_month",
+          "importance": 0.0718
+        },
+        {
+          "feature": "is_friday",
+          "importance": 0.0395
+        },
+        {
+          "feature": "branch_code",
+          "importance": 0.0367
+        },
+        {
+          "feature": "is_pre_eid",
+          "importance": 0.0357
+        },
+        {
+          "feature": "days_since_saturday_topup",
+          "importance": 0.0271
+        },
+        {
+          "feature": "day_of_week",
+          "importance": 0.0262
+        },
+        {
+          "feature": "target_float_usd",
+          "importance": 0.0053
+        },
+        {
+          "feature": "tier_code",
+          "importance": 0.0029
+        },
+        {
+          "feature": "is_saturday_topup",
+          "importance": 0.0021
+        }
+      ],
+      "importance_type": "LightGBM gain share (production model)",
+      "validation_metrics": {
+        "next_day": {
+          "baseline_mae": 763.5,
+          "model_mae": 513.46,
+          "baseline_rmse": 1040.81,
+          "model_rmse": 676.78,
+          "mae_reduction_pct": 32.7
+        },
+        "recursive_30d": {
+          "baseline_mae": 2163.8,
+          "model_mae": 541.91,
+          "baseline_rmse": 2479.56,
+          "model_rmse": 695.13,
+          "mae_reduction_pct": 75.0
+        }
+      },
+      "interval_coverage_80": 0.9167,
+      "branch_error_breakdown": [
+        {
+          "branch_id": "BR01",
+          "branch_name": "Hargeisa Central",
+          "mae": 785.7,
+          "rmse": 977.27,
+          "bias": 240.24,
+          "mean_actual": 3767.01
+        },
+        {
+          "branch_id": "BR02",
+          "branch_name": "Jigjiga Yar",
+          "mae": 594.4,
+          "rmse": 753.04,
+          "bias": 86.12,
+          "mean_actual": 2832.63
+        },
+        {
+          "branch_id": "BR03",
+          "branch_name": "Burao Hub",
+          "mae": 710.41,
+          "rmse": 849.1,
+          "bias": 457.67,
+          "mean_actual": 2307.49
+        },
+        {
+          "branch_id": "BR04",
+          "branch_name": "Berbera Port",
+          "mae": 536.38,
+          "rmse": 668.98,
+          "bias": 198.45,
+          "mean_actual": 1749.34
+        },
+        {
+          "branch_id": "BR05",
+          "branch_name": "Borama",
+          "mae": 560.69,
+          "rmse": 692.19,
+          "bias": 369.35,
+          "mean_actual": 1480.33
+        },
+        {
+          "branch_id": "BR06",
+          "branch_name": "Las Anod",
+          "mae": 408.41,
+          "rmse": 512.54,
+          "bias": -17.74,
+          "mean_actual": 1361.06
+        },
+        {
+          "branch_id": "BR07",
+          "branch_name": "Erigavo",
+          "mae": 377.72,
+          "rmse": 473.75,
+          "bias": 179.93,
+          "mean_actual": 883.09
+        },
+        {
+          "branch_id": "BR08",
+          "branch_name": "Wajaale",
+          "mae": 361.59,
+          "rmse": 456.82,
+          "bias": 103.48,
+          "mean_actual": 911.31
+        }
+      ]
+    }
+  }
+}
